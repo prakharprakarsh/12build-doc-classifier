@@ -329,7 +329,7 @@ with an optional LLM fallback on Amazon Bedrock for low-confidence documents.
 
 To build it I used Claude (Anthropic) as a pair programmer. I set the direction (a self-trained
 classification model rather than an LLM-only solution) and the constraints from the case: no
-running cost, ready for Lambda, and Dutch construction documents. Claude generated most of the
-code, tests, synthetic data templates and deployment files. I reviewed the code, ran the full
-pipeline (`make all`) and the evaluation, and I can explain and justify each design decision in
-this repository.
+running cost, ready for Lambda, and Dutch construction documents. I used Claude to speed up
+implementation: it produced most of the code, tests, synthetic data templates and deployment
+files, which I then reviewed, ran (`make all`) and validated against the case requirements. I can
+explain and justify each design decision in this repository.
