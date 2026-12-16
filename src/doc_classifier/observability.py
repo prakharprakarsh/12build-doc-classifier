@@ -13,6 +13,7 @@ import sys
 import time
 
 NAMESPACE = "DocClassifier"
+SERVICE = "doc-classifier"
 
 
 class JsonFormatter(logging.Formatter):
@@ -48,12 +49,14 @@ def emit_metrics(dimensions: dict[str, str], metrics: dict[str, tuple[float, str
             "CloudWatchMetrics": [
                 {
                     "Namespace": NAMESPACE,
-                    "Dimensions": [list(dimensions.keys())],
+                    # per-dimension detail + one service-wide series (what the alarms watch)
+                    "Dimensions": [list(dimensions.keys()), ["Service"]],
                     "Metrics": [{"Name": n, "Unit": u} for n, (_, u) in metrics.items()],
                 }
             ],
         },
         **dimensions,
+        "Service": SERVICE,
         **{n: v for n, (v, _) in metrics.items()},
     }
     print(json.dumps(doc), flush=True)

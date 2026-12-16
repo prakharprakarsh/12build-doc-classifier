@@ -89,6 +89,49 @@ def _docx(path: Path, text: str) -> None:
     doc.save(str(path))
 
 
+CASE_EXAMPLE_TEXT = """Bakker Kozijnen B.V.
+Ambachtsweg 12
+3821 AB Amersfoort
+
+OFFERTE
+Offertenummer: OF-2026-214
+Datum: 02-11-2026
+Betreft: Nieuwbouw 24 woningen Groenhof - fase 2
+
+Geachte heer/mevrouw,
+
+Naar aanleiding van uw aanvraag bieden wij u hierbij vrijblijvend het volgende aan:
+
+- Kunststof kozijnen leveren en monteren (48 st): € 38.400,00
+- HR++ beglazing (96 m2): € 9.120,00
+- Afkitten en aftimmeren: € 3.250,00
+
+Totaal excl. BTW: € 50.770,00
+BTW 21%: € 10.661,70
+Totaal incl. BTW: € 61.431,70
+
+Deze offerte is 30 dagen geldig.
+Op al onze offertes zijn onze algemene voorwaarden van toepassing.
+
+Met vriendelijke groet,
+S. Bakker
+
+Voor akkoord opdrachtgever: ____________"""
+
+CASE_EXAMPLE_REQUEST = {
+    "request_id": "b7e4d2a0-1c3f-4e9b-8f62-5a0d9c7e1b34",
+    "document_url": "https://docstore.example.com/f/9f1c2e7a.pdf?exp=1761663129&sig=7d1e9c42",
+    "metadata": {"document_id": "9f1c2e7a", "tenant_id": "contractor-1042",
+                 "file_name": "Offerte_kozijnen_fase2.pdf", "mime_type": "application/pdf"},
+}
+
+
+def _case_example() -> None:
+    """The exact request from the case PDF works against the mock store."""
+    _pdf_text(OUT / "9f1c2e7a.pdf", CASE_EXAMPLE_TEXT)
+    Path("events/case_example_event.json").write_text(json.dumps(CASE_EXAMPLE_REQUEST, indent=2))
+
+
 def main() -> None:
     rng = random.Random(11)
     _, test_iid, test_unseen, _ = split(load_corpus())
@@ -133,6 +176,7 @@ def main() -> None:
     with open("fixtures/manifest.jsonl", "w", encoding="utf-8") as f:
         for m in manifest:
             f.write(json.dumps(m, ensure_ascii=False) + "\n")
+    _case_example()
     sample = next(m for m in manifest if m["label"] == "quote" and not m["scanned"])
     Path("events").mkdir(exist_ok=True)
     Path("events/sample_event.json").write_text(json.dumps(sample["request"], indent=2))

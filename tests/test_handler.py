@@ -102,3 +102,23 @@ def test_every_fixture_is_handled(handler_module, manifest):
         assert resp["status_code"] == 200, (m["request"]["document_url"], resp)
         if m["scanned"]:
             assert resp["signals"]["text_extracted"] is False
+
+
+def test_exact_example_from_the_case(handler_module):
+    """The request printed in the case PDF, unchanged (events/case_example_event.json)."""
+    from conftest import ROOT
+
+    event = json.loads((ROOT / "events" / "case_example_event.json").read_text())
+    resp = handler_module.lambda_handler(event, None)
+    assert resp["status_code"] == 200
+    assert resp["category"] == "quote"
+    assert resp["needs_review"] is False
+
+
+def test_metrics_have_service_dimension_for_alarms(capsys):
+    from doc_classifier.observability import emit_metrics
+
+    emit_metrics({"Category": "quote", "ModelVersion": "v"}, {"NeedsReview": (1.0, "Count")})
+    doc = json.loads(capsys.readouterr().out)
+    assert ["Service"] in doc["_aws"]["CloudWatchMetrics"][0]["Dimensions"]
+    assert doc["Service"] == "doc-classifier"

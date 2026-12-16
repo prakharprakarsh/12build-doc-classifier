@@ -15,7 +15,7 @@ because the case asks for zero running cost.
 | Accuracy on **unseen** document styles (held-out template families) | **77.4%** (macro-F1 0.717), or **90.3%** without the one failure mode explained below |
 | Auto-accepted at threshold 0.60 (familiar styles) | 95.6% of documents, 99.1% of them correct |
 | Latency | model 2.8 ms p50; full request incl. PDF parsing 6 ms p50 / 11 ms p95 (local store); cold start ≈ 0.2 s |
-| Tests | 49 (contract, security, extraction, decision logic, model behaviour) |
+| Tests | 51 (contract, security, extraction, decision logic, model behaviour) |
 
 The most important result is the gap between the first two rows and *why* it exists (see [Evaluation](#evaluation--how-i-know-it-works)).
 
@@ -26,7 +26,7 @@ The most important result is the gap between the first two rows and *why* it exi
 ```bash
 pip install -r requirements-dev.txt
 make all          # data -> evaluate -> train -> render fixtures -> e2e check -> lint -> tests (~2 min)
-make invoke       # run the Lambda handler locally on events/sample_event.json (mock document store)
+make invoke       # run the Lambda locally on the exact example request from the case (mock document store)
 make sweep        # optional: the hyper-parameter sweep behind the model choice (~2.5 min)
 ```
 
@@ -252,14 +252,19 @@ src/doc_classifier/     the Lambda (only this + artifacts/ ship)
 training/               generate_data, sweep, evaluate, train, render_fixtures, e2e_check
 artifacts/              model.joblib + model_card.json
 reports/                evaluation_results.md, sweep.md, e2e.md, figures
-fixtures/docstore/      72 rendered PDF/DOCX/PNG/JPEG/TIFF files for the mock store (+ manifest)
-events/                 sample direct-invoke and API Gateway events
-tests/                  49 tests
+fixtures/docstore/      73 rendered PDF/DOCX/PNG/JPEG/TIFF files for the mock store (+ manifest),
+                        incl. 9f1c2e7a.pdf so the case's example URL resolves
+events/                 the case's example request, plus sample direct-invoke and API Gateway events
+tests/                  51 tests
 template.yaml, Dockerfile, Makefile
 ```
 
 ## How I used AI tools
-I used Claude (Anthropic) as a pair programmer: scaffolding modules and tests, drafting the
-synthetic document templates and the deployment files, and reviewing code. I reviewed, ran and
-can explain every part. The evaluation protocol, the model choice and the conclusions above were
-checked by re-running the full pipeline (`make all`).
+The service itself uses AI: a trained classifier (TF-IDF + domain lexicon + logistic regression),
+with an optional LLM fallback on Amazon Bedrock for low-confidence documents.
+
+To build it I used Claude (Anthropic) as a pair programmer. I set the direction (a self-trained
+classification model rather than an LLM-only solution) and the constraints from the case:
+zero running cost, Lambda-ready, Dutch construction documents. Claude generated most of the code,
+tests, synthetic data templates and deployment files. I reviewed the code, ran the full pipeline
+(`make all`) and the evaluation, and I can explain and defend every design choice in the repo.

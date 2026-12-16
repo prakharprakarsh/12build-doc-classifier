@@ -32,7 +32,7 @@ lint:
 all: data evaluate train fixtures e2e lint test
 
 invoke:
-	DOCSTORE_MODE=mock python3 scripts/invoke_local.py events/sample_event.json
+	DOCSTORE_MODE=mock python3 scripts/invoke_local.py events/case_example_event.json
 
 docker:
 	docker build -t doc-classifier .

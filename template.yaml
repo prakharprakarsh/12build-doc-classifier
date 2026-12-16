@@ -88,6 +88,7 @@ Resources:
         Usually means new document styles / data drift -> label a sample and retrain.
       Namespace: DocClassifier
       MetricName: NeedsReview
+      Dimensions: [{Name: Service, Value: doc-classifier}]
       Statistic: Average
       Period: 3600
       EvaluationPeriods: 3
