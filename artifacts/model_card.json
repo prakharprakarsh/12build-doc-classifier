@@ -1,0 +1,28 @@
+{
+  "version": "lr_hybrid-20261216-615b627a",
+  "model": "lr_hybrid",
+  "trained_at": "2026-12-16T13:31:55+00:00",
+  "training_data": {
+    "path": "data/corpus.jsonl",
+    "sha256_prefix": "615b627a",
+    "n": 3000,
+    "class_counts": {
+      "drawing": 600,
+      "specification": 400,
+      "quote": 700,
+      "bill_of_quantities": 400,
+      "other": 650,
+      "contract": 250
+    }
+  },
+  "review_threshold": 0.6,
+  "sklearn_version": "1.9.1",
+  "fit_seconds": 4.5,
+  "artifact_bytes": 1380703,
+  "intended_use": "Routing/tagging of construction documents; low-confidence results flagged needs_review.",
+  "known_limitations": [
+    "Trained on synthetic data only; must be re-validated on real, labelled 12Build documents.",
+    "Learns shortcuts from training-data composition (e.g. 'prices => quote'); see README.",
+    "No OCR: image-only documents are classified on file name + layout only (usually needs_review)."
+  ]
+}

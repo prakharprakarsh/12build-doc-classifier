@@ -1,0 +1,102 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Document classification service (quote / drawing / specification / bill_of_quantities / contract / other)
+
+Parameters:
+  DocstoreHosts:
+    Type: String
+    Default: docstore.example.com
+    Description: Comma-separated allow-list of document store hostnames (SSRF guard)
+  ReviewThreshold:
+    Type: String
+    Default: "0.60"
+  LlmFallbackEnabled:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+
+Globals:
+  Function:
+    Tracing: Active
+
+Resources:
+  ClassifierFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: doc-classifier
+      PackageType: Image
+      Architectures: [arm64]           # cheaper per GB-s; image must be built for arm64
+      MemorySize: 1024                 # also buys CPU: PDF parsing + sklearn are CPU-bound
+      Timeout: 30
+      ReservedConcurrentExecutions: 50 # protects the document store and the account limit
+      Environment:
+        Variables:
+          DOCSTORE_MODE: http
+          ALLOWED_DOCSTORE_HOSTS: !Ref DocstoreHosts
+          REVIEW_THRESHOLD: !Ref ReviewThreshold
+          LLM_FALLBACK_ENABLED: !Ref LlmFallbackEnabled
+          MAX_DOCUMENT_BYTES: "26214400"
+          FETCH_TIMEOUT_S: "10"
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel     # only used when LLM fallback is enabled
+              Resource: "*"
+      EventInvokeConfig:                 # for async callers (EventBridge/S3 events)
+        MaximumRetryAttempts: 2
+        DestinationConfig:
+          OnFailure:
+            Type: SQS
+            Destination: !GetAtt ClassifierDLQ.Arn
+      FunctionUrlConfig:                 # optional sync HTTP entry for other teams (IAM auth)
+        AuthType: AWS_IAM
+    Metadata:
+      Dockerfile: Dockerfile
+      DockerContext: .
+      DockerTag: v1
+
+  ClassifierDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600
+
+  ClassifierLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ClassifierFunction}
+      RetentionInDays: 30
+
+  ErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Lambda errors (unhandled exceptions)
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{Name: FunctionName, Value: !Ref ClassifierFunction}]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+
+  NeedsReviewDriftAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: >-
+        Share of documents flagged needs_review is well above the ~10-20% expected from evaluation.
+        Usually means new document styles / data drift -> label a sample and retrain.
+      Namespace: DocClassifier
+      MetricName: NeedsReview
+      Statistic: Average
+      Period: 3600
+      EvaluationPeriods: 3
+      Threshold: 0.35
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+
+Outputs:
+  FunctionArn:
+    Value: !GetAtt ClassifierFunction.Arn
+  FunctionUrl:
+    Value: !GetAtt ClassifierFunctionUrl.FunctionUrl

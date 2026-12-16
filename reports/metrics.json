@@ -1,0 +1,1099 @@
+{
+  "selected_model": "lr_hybrid",
+  "held_out_families": [
+    "bill_of_quantities/boq_begroting",
+    "contract/contract_uav",
+    "drawing/drawing_gevel",
+    "other/other_invoice",
+    "quote/quote_supplier_table",
+    "specification/spec_datasheet"
+  ],
+  "sizes": {
+    "dev": 2081,
+    "test_iid": 367,
+    "test_unseen": 552
+  },
+  "cv": {
+    "majority": {
+      "accuracy": [
+        0.18088526053303972,
+        0.051805557003297205
+      ],
+      "macro_f1": [
+        0.050514434356440235,
+        0.012418613971735866
+      ],
+      "log_loss": [
+        1.9690746433120911,
+        0.033428274272796515
+      ],
+      "ece": [
+        0.06890481645068769,
+        0.06717835077623577
+      ],
+      "seconds": 0.0
+    },
+    "keyword_rules": {
+      "accuracy": [
+        0.8032762229104479,
+        0.04504605914136862
+      ],
+      "macro_f1": [
+        0.7317873549478717,
+        0.14146301470445194
+      ],
+      "log_loss": [
+        4.207550140305029,
+        1.2005721298320615
+      ],
+      "ece": [
+        0.15560335848327178,
+        0.023662645313408687
+      ],
+      "seconds": 0.2
+    },
+    "lr_filename_only": {
+      "accuracy": [
+        0.5544023118301331,
+        0.00624828251796092
+      ],
+      "macro_f1": [
+        0.5105072059214278,
+        0.06537351865973032
+      ],
+      "log_loss": [
+        2.496794249463618,
+        0.034425964337635985
+      ],
+      "ece": [
+        0.10740286392502657,
+        0.01045394398559964
+      ],
+      "seconds": 0.3
+    },
+    "lr_text_only": {
+      "accuracy": [
+        0.785478457873294,
+        0.07134268585496137
+      ],
+      "macro_f1": [
+        0.7275104689075097,
+        0.1468001845009547
+      ],
+      "log_loss": [
+        2.517860874157801,
+        0.07620535197484496
+      ],
+      "ece": [
+        0.3112608439241393,
+        0.054302376476502386
+      ],
+      "seconds": 5.0
+    },
+    "lr_lexicon_layout": {
+      "accuracy": [
+        0.8253741424799793,
+        0.07715259639940979
+      ],
+      "macro_f1": [
+        0.7519115674735475,
+        0.1351431184455408
+      ],
+      "log_loss": [
+        5.385071406011083,
+        1.2650536851288874
+      ],
+      "ece": [
+        0.06617654815669449,
+        0.03505148484640592
+      ],
+      "seconds": 1.0
+    },
+    "lr_ngrams": {
+      "accuracy": [
+        0.7614884626974445,
+        0.09783855306499684
+      ],
+      "macro_f1": [
+        0.7040945076287327,
+        0.1580067107388884
+      ],
+      "log_loss": [
+        3.6434209230474908,
+        0.38130514333609616
+      ],
+      "ece": [
+        0.09984472607370122,
+        0.051280842395486616
+      ],
+      "seconds": 9.7
+    },
+    "nb_ngrams_lexicon": {
+      "accuracy": [
+        0.8554625014336679,
+        0.05903339659178524
+      ],
+      "macro_f1": [
+        0.7893356612985892,
+        0.15791513198961477
+      ],
+      "log_loss": [
+        11.278329098209138,
+        1.1382945191052578
+      ],
+      "ece": [
+        0.06779867615162136,
+        0.038048245051619134
+      ],
+      "seconds": 4.8
+    },
+    "svm_hybrid_calibrated": {
+      "accuracy": [
+        0.8736315818712361,
+        0.042393398302698455
+      ],
+      "macro_f1": [
+        0.801468863627576,
+        0.13424102376464017
+      ],
+      "log_loss": [
+        4.594220383932678,
+        0.5239056038522449
+      ],
+      "ece": [
+        0.07779809882472674,
+        0.01676626464441334
+      ],
+      "seconds": 12.0
+    },
+    "lr_hybrid": {
+      "accuracy": [
+        0.8662339106235903,
+        0.04507308596841217
+      ],
+      "macro_f1": [
+        0.7957993602953987,
+        0.14667444144799072
+      ],
+      "log_loss": [
+        5.5744027326256385,
+        1.0159781006103241
+      ],
+      "ece": [
+        0.042675534380537596,
+        0.006665366605056556
+      ],
+      "seconds": 10.6
+    }
+  },
+  "risk_coverage": {
+    "lr_hybrid": [
+      {
+        "threshold": 0.3,
+        "coverage": 0.9903892359442575,
+        "auto_accuracy": 0.8723920426977195
+      },
+      {
+        "threshold": 0.35,
+        "coverage": 0.9769341662662182,
+        "auto_accuracy": 0.8789965568125923
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.9538683325324363,
+        "auto_accuracy": 0.8896725440806046
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 0.921191734742912,
+        "auto_accuracy": 0.9087115284298383
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.8928399807784719,
+        "auto_accuracy": 0.9230355220667384
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.8601633829889476,
+        "auto_accuracy": 0.9363128491620112
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.8241230177799135,
+        "auto_accuracy": 0.9533527696793003
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.7948101874098991,
+        "auto_accuracy": 0.967956469165659
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.7611725132148006,
+        "auto_accuracy": 0.9779040404040404
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.7270543008169149,
+        "auto_accuracy": 0.984137475214805
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.6991830850552619,
+        "auto_accuracy": 0.9876288659793815
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0.6458433445458914,
+        "auto_accuracy": 0.9933035714285714
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0.5915425276309466,
+        "auto_accuracy": 0.9975629569455727
+      },
+      {
+        "threshold": 0.95,
+        "coverage": 0.48822681403171553,
+        "auto_accuracy": 0.9990157480314961
+      }
+    ],
+    "svm_hybrid_calibrated": [
+      {
+        "threshold": 0.3,
+        "coverage": 0.9985583853916387,
+        "auto_accuracy": 0.8743984600577478
+      },
+      {
+        "threshold": 0.35,
+        "coverage": 0.9913503123498318,
+        "auto_accuracy": 0.8778477944740669
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.9769341662662182,
+        "auto_accuracy": 0.8858829316281358
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 0.9538683325324363,
+        "auto_accuracy": 0.8967254408060453
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.9226333493512734,
+        "auto_accuracy": 0.9072916666666667
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.8899567515617491,
+        "auto_accuracy": 0.9190064794816415
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.8611244593945219,
+        "auto_accuracy": 0.9291294642857143
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.822200864968765,
+        "auto_accuracy": 0.9468147282291058
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.7876021143680922,
+        "auto_accuracy": 0.9627821842586943
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.7457952907256127,
+        "auto_accuracy": 0.9710051546391752
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.6972609322441135,
+        "auto_accuracy": 0.9779462439696761
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0.6213358962037482,
+        "auto_accuracy": 0.9853054911059551
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0.5036040365209035,
+        "auto_accuracy": 0.9942748091603053
+      },
+      {
+        "threshold": 0.95,
+        "coverage": 0.3027390677558866,
+        "auto_accuracy": 1.0
+      }
+    ],
+    "lr_ngrams": [
+      {
+        "threshold": 0.3,
+        "coverage": 0.9678039404132629,
+        "auto_accuracy": 0.7760675273088381
+      },
+      {
+        "threshold": 0.35,
+        "coverage": 0.9269581931763575,
+        "auto_accuracy": 0.7905650596163816
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.8707352234502643,
+        "auto_accuracy": 0.8112582781456954
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 0.8039404132628544,
+        "auto_accuracy": 0.8368200836820083
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.73954829408938,
+        "auto_accuracy": 0.8564002599090318
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.6660259490629505,
+        "auto_accuracy": 0.8896103896103896
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.5997116770783277,
+        "auto_accuracy": 0.9198717948717948
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.5478135511773186,
+        "auto_accuracy": 0.9350877192982456
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.48966842864007687,
+        "auto_accuracy": 0.9499509322865555
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.44882268140317155,
+        "auto_accuracy": 0.9582441113490364
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.3964440172993753,
+        "auto_accuracy": 0.9612121212121212
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0.34646804420951466,
+        "auto_accuracy": 0.9597780859916782
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0.2868813070639116,
+        "auto_accuracy": 0.9581239530988275
+      },
+      {
+        "threshold": 0.95,
+        "coverage": 0.19702066314271985,
+        "auto_accuracy": 0.9682926829268292
+      }
+    ],
+    "keyword_rules": [
+      {
+        "threshold": 0.3,
+        "coverage": 0.9500240269101393,
+        "auto_accuracy": 0.8042488619119879
+      },
+      {
+        "threshold": 0.35,
+        "coverage": 0.948582412301778,
+        "auto_accuracy": 0.8044579533941236
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.7342623738587217,
+        "auto_accuracy": 0.8893979057591623
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 0.7284959154252764,
+        "auto_accuracy": 0.8924802110817942
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.7169629985583854,
+        "auto_accuracy": 0.903485254691689
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.6655454108601634,
+        "auto_accuracy": 0.9314079422382672
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.5281114848630466,
+        "auto_accuracy": 0.9526842584167425
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.49351273426237385,
+        "auto_accuracy": 0.9814995131450828
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.4848630466122057,
+        "auto_accuracy": 0.9841427155599604
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.4204709274387314,
+        "auto_accuracy": 0.9862857142857143
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.41134070158577607,
+        "auto_accuracy": 0.985981308411215
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0.3296492071119654,
+        "auto_accuracy": 0.9897959183673469
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0.3070639115809707,
+        "auto_accuracy": 0.9937402190923318
+      },
+      {
+        "threshold": 0.95,
+        "coverage": 0.2248918789043729,
+        "auto_accuracy": 0.9935897435897436
+      }
+    ]
+  },
+  "target_auto_accuracy": 0.95,
+  "cv_per_family": {
+    "bill_of_quantities/boq_bim_export": {
+      "n": 63,
+      "accuracy": 0.6507936507936508,
+      "review_rate": 0.3968253968253968,
+      "confidently_wrong": 0.1111111111111111,
+      "main_confusion": "drawing"
+    },
+    "bill_of_quantities/boq_english": {
+      "n": 66,
+      "accuracy": 0.9545454545454546,
+      "review_rate": 0.07575757575757576,
+      "confidently_wrong": 0.045454545454545456,
+      "main_confusion": "other"
+    },
+    "bill_of_quantities/boq_stabu": {
+      "n": 64,
+      "accuracy": 0.96875,
+      "review_rate": 0.015625,
+      "confidently_wrong": 0.015625,
+      "main_confusion": "drawing"
+    },
+    "bill_of_quantities/boq_uittrekstaat": {
+      "n": 63,
+      "accuracy": 0.9841269841269841,
+      "review_rate": 0.031746031746031744,
+      "confidently_wrong": 0.015873015873015872,
+      "main_confusion": "drawing"
+    },
+    "contract/contract_architect": {
+      "n": 43,
+      "accuracy": 0.5116279069767442,
+      "review_rate": 0.4418604651162791,
+      "confidently_wrong": 0.16279069767441862,
+      "main_confusion": "other"
+    },
+    "contract/contract_english": {
+      "n": 42,
+      "accuracy": 0.9761904761904762,
+      "review_rate": 0.07142857142857142,
+      "confidently_wrong": 0.0,
+      "main_confusion": "drawing"
+    },
+    "contract/contract_onderaanneming": {
+      "n": 42,
+      "accuracy": 0.8333333333333334,
+      "review_rate": 0.21428571428571427,
+      "confidently_wrong": 0.07142857142857142,
+      "main_confusion": "specification"
+    },
+    "contract/contract_raam": {
+      "n": 44,
+      "accuracy": 1.0,
+      "review_rate": 0.045454545454545456,
+      "confidently_wrong": 0.0,
+      "main_confusion": "-"
+    },
+    "drawing/drawing_constructie": {
+      "n": 109,
+      "accuracy": 0.9908256880733946,
+      "review_rate": 0.07339449541284404,
+      "confidently_wrong": 0.0,
+      "main_confusion": "contract"
+    },
+    "drawing/drawing_detail": {
+      "n": 95,
+      "accuracy": 0.9157894736842105,
+      "review_rate": 0.14736842105263157,
+      "confidently_wrong": 0.0,
+      "main_confusion": "other"
+    },
+    "drawing/drawing_installatie": {
+      "n": 102,
+      "accuracy": 0.8529411764705882,
+      "review_rate": 0.19607843137254902,
+      "confidently_wrong": 0.029411764705882353,
+      "main_confusion": "other"
+    },
+    "drawing/drawing_plattegrond": {
+      "n": 99,
+      "accuracy": 0.9191919191919192,
+      "review_rate": 0.050505050505050504,
+      "confidently_wrong": 0.050505050505050504,
+      "main_confusion": "bill_of_quantities"
+    },
+    "other/other_cover_email": {
+      "n": 70,
+      "accuracy": 0.9714285714285714,
+      "review_rate": 0.04285714285714286,
+      "confidently_wrong": 0.014285714285714285,
+      "main_confusion": "drawing"
+    },
+    "other/other_minutes": {
+      "n": 74,
+      "accuracy": 0.972972972972973,
+      "review_rate": 0.013513513513513514,
+      "confidently_wrong": 0.013513513513513514,
+      "main_confusion": "drawing"
+    },
+    "other/other_oplevering": {
+      "n": 69,
+      "accuracy": 0.8405797101449275,
+      "review_rate": 0.3188405797101449,
+      "confidently_wrong": 0.057971014492753624,
+      "main_confusion": "drawing"
+    },
+    "other/other_permit": {
+      "n": 71,
+      "accuracy": 0.8873239436619719,
+      "review_rate": 0.2112676056338028,
+      "confidently_wrong": 0.056338028169014086,
+      "main_confusion": "drawing"
+    },
+    "other/other_planning": {
+      "n": 66,
+      "accuracy": 0.6060606060606061,
+      "review_rate": 0.3333333333333333,
+      "confidently_wrong": 0.10606060606060606,
+      "main_confusion": "bill_of_quantities"
+    },
+    "other/other_rfi": {
+      "n": 66,
+      "accuracy": 0.9696969696969697,
+      "review_rate": 0.06060606060606061,
+      "confidently_wrong": 0.0,
+      "main_confusion": "bill_of_quantities"
+    },
+    "other/other_vg_plan": {
+      "n": 64,
+      "accuracy": 0.5625,
+      "review_rate": 0.484375,
+      "confidently_wrong": 0.109375,
+      "main_confusion": "specification"
+    },
+    "quote/quote_installer": {
+      "n": 122,
+      "accuracy": 0.9754098360655737,
+      "review_rate": 0.01639344262295082,
+      "confidently_wrong": 0.01639344262295082,
+      "main_confusion": "other"
+    },
+    "quote/quote_letter": {
+      "n": 124,
+      "accuracy": 0.9919354838709677,
+      "review_rate": 0.016129032258064516,
+      "confidently_wrong": 0.0,
+      "main_confusion": "drawing"
+    },
+    "quote/quote_subcontractor_email": {
+      "n": 115,
+      "accuracy": 0.8956521739130435,
+      "review_rate": 0.20869565217391303,
+      "confidently_wrong": 0.05217391304347826,
+      "main_confusion": "other"
+    },
+    "quote/quote_tender": {
+      "n": 126,
+      "accuracy": 0.9285714285714286,
+      "review_rate": 0.07936507936507936,
+      "confidently_wrong": 0.023809523809523808,
+      "main_confusion": "drawing"
+    },
+    "specification/spec_csi": {
+      "n": 69,
+      "accuracy": 0.4782608695652174,
+      "review_rate": 0.7391304347826086,
+      "confidently_wrong": 0.13043478260869565,
+      "main_confusion": "other"
+    },
+    "specification/spec_installaties": {
+      "n": 71,
+      "accuracy": 0.36619718309859156,
+      "review_rate": 0.8591549295774648,
+      "confidently_wrong": 0.07042253521126761,
+      "main_confusion": "other"
+    },
+    "specification/spec_stabu": {
+      "n": 74,
+      "accuracy": 0.9864864864864865,
+      "review_rate": 0.013513513513513514,
+      "confidently_wrong": 0.0,
+      "main_confusion": "contract"
+    },
+    "specification/spec_technische_omschrijving": {
+      "n": 68,
+      "accuracy": 0.9558823529411765,
+      "review_rate": 0.058823529411764705,
+      "confidently_wrong": 0.014705882352941176,
+      "main_confusion": "drawing"
+    }
+  },
+  "chosen_threshold": {
+    "threshold": 0.6,
+    "coverage": 0.8241230177799135,
+    "auto_accuracy": 0.9533527696793003,
+    "target": 0.95,
+    "target_met": true
+  },
+  "tests": {
+    "test_iid": {
+      "n": 367,
+      "model": {
+        "accuracy": 0.9673024523160763,
+        "macro_f1": 0.9623141861479853,
+        "log_loss": 6.921276294908854,
+        "ece": 0.03196232969009628
+      },
+      "keyword_rules": {
+        "accuracy": 0.8310626702997275,
+        "macro_f1": 0.8311086654192413,
+        "log_loss": 3.76331420123111,
+        "ece": 0.17837375544505044
+      },
+      "at_threshold": {
+        "threshold": 0.6,
+        "coverage": 0.9564032697547684,
+        "auto_accuracy": 0.9914529914529915,
+        "review_rate": 0.043596730245231585,
+        "accuracy_in_review_bucket": 0.4375
+      },
+      "per_class": {
+        "quote": {
+          "precision": 0.9726027397260274,
+          "recall": 0.9726027397260274,
+          "f1-score": 0.9726027397260274,
+          "support": 73.0
+        },
+        "drawing": {
+          "precision": 0.972972972972973,
+          "recall": 0.96,
+          "f1-score": 0.9664429530201343,
+          "support": 75.0
+        },
+        "specification": {
+          "precision": 1.0,
+          "recall": 0.9736842105263158,
+          "f1-score": 0.9866666666666667,
+          "support": 38.0
+        },
+        "bill_of_quantities": {
+          "precision": 0.9692307692307692,
+          "recall": 0.984375,
+          "f1-score": 0.9767441860465116,
+          "support": 64.0
+        },
+        "contract": {
+          "precision": 0.8709677419354839,
+          "recall": 0.9310344827586207,
+          "f1-score": 0.9,
+          "support": 29.0
+        },
+        "other": {
+          "precision": 0.9770114942528736,
+          "recall": 0.9659090909090909,
+          "f1-score": 0.9714285714285714,
+          "support": 88.0
+        },
+        "accuracy": 0.9673024523160763,
+        "macro avg": {
+          "precision": 0.9604642863530212,
+          "recall": 0.9646009206533425,
+          "f1-score": 0.9623141861479853,
+          "support": 367.0
+        },
+        "weighted avg": {
+          "precision": 0.9679531831447523,
+          "recall": 0.9673024523160763,
+          "f1-score": 0.9675038065464153,
+          "support": 367.0
+        }
+      },
+      "slices": {
+        "filename_kind": {
+          "informative": {
+            "n": 190,
+            "accuracy": 0.9894736842105263,
+            "review_rate": 0.02631578947368421
+          },
+          "misleading": {
+            "n": 38,
+            "accuracy": 0.9210526315789473,
+            "review_rate": 0.02631578947368421
+          },
+          "neutral": {
+            "n": 139,
+            "accuracy": 0.9496402877697842,
+            "review_rate": 0.07194244604316546
+          }
+        },
+        "scanned": {
+          "False": {
+            "n": 342,
+            "accuracy": 0.9970760233918129,
+            "review_rate": 0.0
+          },
+          "True": {
+            "n": 25,
+            "accuracy": 0.56,
+            "review_rate": 0.64
+          }
+        },
+        "lang": {
+          "en": {
+            "n": 122,
+            "accuracy": 0.9590163934426229,
+            "review_rate": 0.06557377049180328
+          },
+          "nl": {
+            "n": 245,
+            "accuracy": 0.9714285714285714,
+            "review_rate": 0.0326530612244898
+          }
+        },
+        "ocr_noise": {
+          "False": {
+            "n": 246,
+            "accuracy": 0.959349593495935,
+            "review_rate": 0.052845528455284556
+          },
+          "True": {
+            "n": 121,
+            "accuracy": 0.9834710743801653,
+            "review_rate": 0.024793388429752067
+          }
+        },
+        "truncated": {
+          "False": {
+            "n": 290,
+            "accuracy": 0.9655172413793104,
+            "review_rate": 0.04482758620689655
+          },
+          "True": {
+            "n": 77,
+            "accuracy": 0.974025974025974,
+            "review_rate": 0.03896103896103896
+          }
+        }
+      }
+    },
+    "test_unseen": {
+      "n": 552,
+      "model": {
+        "accuracy": 0.7735507246376812,
+        "macro_f1": 0.716788836750526,
+        "log_loss": 6.701838049394386,
+        "ece": 0.1560881544941648
+      },
+      "keyword_rules": {
+        "accuracy": 0.9130434782608695,
+        "macro_f1": 0.9031048094453636,
+        "log_loss": 5.540100203340022,
+        "ece": 0.11800653422086675
+      },
+      "at_threshold": {
+        "threshold": 0.6,
+        "coverage": 0.9039855072463768,
+        "auto_accuracy": 0.8056112224448898,
+        "review_rate": 0.09601449275362317,
+        "accuracy_in_review_bucket": 0.4716981132075472
+      },
+      "per_class": {
+        "quote": {
+          "precision": 0.5798319327731093,
+          "recall": 0.9857142857142858,
+          "f1-score": 0.7301587301587301,
+          "support": 140.0
+        },
+        "drawing": {
+          "precision": 0.944,
+          "recall": 0.9833333333333333,
+          "f1-score": 0.963265306122449,
+          "support": 120.0
+        },
+        "specification": {
+          "precision": 1.0,
+          "recall": 0.825,
+          "f1-score": 0.9041095890410958,
+          "support": 80.0
+        },
+        "bill_of_quantities": {
+          "precision": 0.3333333333333333,
+          "recall": 0.0125,
+          "f1-score": 0.024096385542168676,
+          "support": 80.0
+        },
+        "contract": {
+          "precision": 0.9019607843137255,
+          "recall": 0.92,
+          "f1-score": 0.9108910891089109,
+          "support": 50.0
+        },
+        "other": {
+          "precision": 0.8405797101449275,
+          "recall": 0.7073170731707317,
+          "f1-score": 0.7682119205298014,
+          "support": 82.0
+        },
+        "accuracy": 0.7735507246376812,
+        "macro avg": {
+          "precision": 0.7666176267608492,
+          "recall": 0.7389774487030585,
+          "f1-score": 0.716788836750526,
+          "support": 552.0
+        },
+        "weighted avg": {
+          "precision": 0.7520810012725949,
+          "recall": 0.7735507246376812,
+          "f1-score": 0.725739979823309,
+          "support": 552.0
+        }
+      },
+      "slices": {
+        "filename_kind": {
+          "informative": {
+            "n": 287,
+            "accuracy": 0.8292682926829268,
+            "review_rate": 0.06620209059233449
+          },
+          "misleading": {
+            "n": 73,
+            "accuracy": 0.6712328767123288,
+            "review_rate": 0.1232876712328767
+          },
+          "neutral": {
+            "n": 192,
+            "accuracy": 0.7291666666666666,
+            "review_rate": 0.13020833333333334
+          }
+        },
+        "scanned": {
+          "False": {
+            "n": 517,
+            "accuracy": 0.7775628626692457,
+            "review_rate": 0.07930367504835589
+          },
+          "True": {
+            "n": 35,
+            "accuracy": 0.7142857142857143,
+            "review_rate": 0.34285714285714286
+          }
+        },
+        "lang": {
+          "en": {
+            "n": 171,
+            "accuracy": 0.672514619883041,
+            "review_rate": 0.19883040935672514
+          },
+          "nl": {
+            "n": 381,
+            "accuracy": 0.8188976377952756,
+            "review_rate": 0.049868766404199474
+          }
+        },
+        "ocr_noise": {
+          "False": {
+            "n": 398,
+            "accuracy": 0.7889447236180904,
+            "review_rate": 0.09798994974874371
+          },
+          "True": {
+            "n": 154,
+            "accuracy": 0.7337662337662337,
+            "review_rate": 0.09090909090909091
+          }
+        },
+        "truncated": {
+          "False": {
+            "n": 460,
+            "accuracy": 0.7717391304347826,
+            "review_rate": 0.08478260869565217
+          },
+          "True": {
+            "n": 92,
+            "accuracy": 0.782608695652174,
+            "review_rate": 0.15217391304347827
+          }
+        }
+      },
+      "top_errors": [
+        {
+          "id": "doc-02104",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 1.0,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "prijsopgave_staal.pdf",
+          "filename_kind": "misleading",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Brede School Oost / Element | Descr iption | Qty | Unit | Rate | Amount / PIR roof insulation 140 mm | 119.5 | m2 | EUR 3"
+        },
+        {
+          "id": "doc-01192",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 1.0,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "Aanbieding_DeVries.pdf",
+          "filename_kind": "misleading",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Appartementen Havenkwartier / Element | Description | Qty | Unit | Rate | Amount / Solar panels 400 Wp | 786.3 | st | EUR"
+        },
+        {
+          "id": "doc-01488",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 1.0,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "upload_b883ad30.pdf",
+          "filename_kind": "neutral",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Brede School Oost / Element | Description | Qty | Unit | Rate | Amount / Hardwood window frames | 210.1 | st | EUR 830.84"
+        },
+        {
+          "id": "doc-02316",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 1.0,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "upload_3e452c02.pdf",
+          "filename_kind": "neutral",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Verduurzaming 80 portiekwoningen / Element | Description | Qty | Unit | Rate | Amount / Hollow-core slab floor 200 mm | 2"
+        },
+        {
+          "id": "doc-00467",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 1.0,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "upload_354ce731.pdf",
+          "filename_kind": "neutral",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Brede School Oost / Element | Description | Qty | Unit | Rate | Amount / Facing brickwork | 200.7 | m2 | EUR 111.82 | EUR"
+        },
+        {
+          "id": "doc-01169",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 0.999,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "upload_6f601021.pdf",
+          "filename_kind": "neutral",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Zorgcentrum Het Anker / Element | Description | Qty | Unit | Rate | Amount / Metal std plasterboard partitions | 754.9 | "
+        },
+        {
+          "id": "doc-00512",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 0.999,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "hoeveelheden_export_1880.pdf",
+          "filename_kind": "informative",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Woontoren Parkzicht / Element | Description | Qty | Unit | Rate | Amount / Concrete strip foundations C20/25 | 424.1 | m3"
+        },
+        {
+          "id": "doc-00298",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 0.999,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "BoQ_Groenhof.pdf",
+          "filename_kind": "informative",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Renovatie Schoolgebouw De Linde / Element | Description | Qty | Unit | Rate | Amount / Bathroom tiling | 458.4 | m2 | EUR"
+        },
+        {
+          "id": "doc-00952",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 0.999,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "BoQ_Havenkwartier.pdf",
+          "filename_kind": "informative",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Transformatie Pakhuis Noord / Element | Description | Qty | Unit | Rate | Amount / Metal stud plasterboard partitions | 1"
+        },
+        {
+          "id": "doc-01831",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 0.999,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "document(7).pdf",
+          "filename_kind": "neutral",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Appartementen Havenkwartier / Element | Description | Qty | Unit | Rate | Amount / Underfloor heating | 774.0 | m2 | EUR "
+        },
+        {
+          "id": "doc-01569",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 0.999,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "upload_be2f2671.pdf",
+          "filename_kind": "neutral",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Zorgcentrum Het Anker / Element | Description | Qty | Unit | Rate | Amount / Softwood staircase | 189.1 | st | EUR 2,608."
+        },
+        {
+          "id": "doc-01492",
+          "true": "bill_of_quantities",
+          "pred": "quote",
+          "confidence": 0.999,
+          "template": "bill_of_quantities/boq_begroting",
+          "file_name": "document(4).pdf",
+          "filename_kind": "neutral",
+          "scanned": false,
+          "snippet": "COST ESTIMATE / Project: Transformatie Pakhuis Noord / Element | Description | Qty | Unit | Rate | Amount / Demolition works | 486.2 | post | EUR "
+        }
+      ]
+    }
+  },
+  "latency_single_doc_classify": {
+    "p50_ms": 2.770229999896401,
+    "p95_ms": 3.8574975499273023,
+    "p99_ms": 4.956600770080967
+  }
+}

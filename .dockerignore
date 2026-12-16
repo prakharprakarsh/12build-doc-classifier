@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!src/doc_classifier/**
+!artifacts/model.joblib
+!artifacts/model_card.json
+**/__pycache__

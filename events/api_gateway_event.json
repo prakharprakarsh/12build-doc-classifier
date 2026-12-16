@@ -1,0 +1,11 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /classify",
+  "requestContext": {
+    "http": {
+      "method": "POST"
+    }
+  },
+  "isBase64Encoded": false,
+  "body": "{\"request_id\": \"d152da69-b957-2781-2fb3-efb63b159dd7\", \"document_url\": \"https://docstore.example.com/f/d02486.pdf?exp=1761663129&sig=ca6fa135\", \"metadata\": {\"document_id\": \"d02486\", \"tenant_id\": \"contractor-1965\", \"file_name\": \"scan_2240.pdf\", \"mime_type\": \"application/pdf\"}}"
+}

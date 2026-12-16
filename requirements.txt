@@ -1,0 +1,10 @@
+# Runtime dependencies of the Lambda. Pinned: the model artifact is a pickle and must be loaded
+# with the same scikit-learn / numpy versions it was trained with (see artifacts/model_card.json).
+pydantic==2.13.5
+pypdf==6.17.0
+python-docx==1.2.0
+scikit-learn==1.9.1
+scipy==1.18.1
+numpy==2.5.3
+joblib==1.6.0
+requests==2.34.2
