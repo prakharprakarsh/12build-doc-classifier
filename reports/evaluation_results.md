@@ -8,15 +8,15 @@ Sizes: dev=2081, test_iid=367, test_unseen=552
 
 | model | macro-F1 | accuracy | log loss | ECE | fit+predict time |
 |---|---|---|---|---|---|
-| svm_hybrid_calibrated | 0.801 ± 0.134 | 0.874 ± 0.042 | 4.594 ± 0.524 | 0.078 ± 0.017 | 12.0s |
-| lr_hybrid | 0.796 ± 0.147 | 0.866 ± 0.045 | 5.574 ± 1.016 | 0.043 ± 0.007 | 10.6s |
-| nb_ngrams_lexicon | 0.789 ± 0.158 | 0.855 ± 0.059 | 11.278 ± 1.138 | 0.068 ± 0.038 | 4.8s |
-| lr_lexicon_layout | 0.752 ± 0.135 | 0.825 ± 0.077 | 5.385 ± 1.265 | 0.066 ± 0.035 | 1.0s |
-| keyword_rules | 0.732 ± 0.141 | 0.803 ± 0.045 | 4.208 ± 1.201 | 0.156 ± 0.024 | 0.2s |
-| lr_text_only | 0.728 ± 0.147 | 0.785 ± 0.071 | 2.518 ± 0.076 | 0.311 ± 0.054 | 5.0s |
-| lr_ngrams | 0.704 ± 0.158 | 0.761 ± 0.098 | 3.643 ± 0.381 | 0.100 ± 0.051 | 9.7s |
-| lr_filename_only | 0.511 ± 0.065 | 0.554 ± 0.006 | 2.497 ± 0.034 | 0.107 ± 0.010 | 0.3s |
-| majority | 0.051 ± 0.012 | 0.181 ± 0.052 | 1.969 ± 0.033 | 0.069 ± 0.067 | 0.0s |
+| svm_hybrid_calibrated | 0.801 ± 0.134 | 0.874 ± 0.042 | 0.395 ± 0.098 | 0.078 ± 0.017 | 12.7s |
+| lr_hybrid | 0.796 ± 0.147 | 0.866 ± 0.045 | 0.384 ± 0.110 | 0.043 ± 0.007 | 10.3s |
+| nb_ngrams_lexicon | 0.789 ± 0.158 | 0.855 ± 0.059 | 0.506 ± 0.249 | 0.068 ± 0.038 | 4.8s |
+| lr_lexicon_layout | 0.752 ± 0.135 | 0.825 ± 0.077 | 0.527 ± 0.182 | 0.066 ± 0.035 | 1.0s |
+| keyword_rules | 0.732 ± 0.141 | 0.803 ± 0.045 | 0.698 ± 0.116 | 0.156 ± 0.024 | 0.2s |
+| lr_text_only | 0.728 ± 0.147 | 0.785 ± 0.071 | 0.929 ± 0.093 | 0.311 ± 0.054 | 5.2s |
+| lr_ngrams | 0.704 ± 0.158 | 0.761 ± 0.098 | 0.727 ± 0.177 | 0.100 ± 0.051 | 10.2s |
+| lr_filename_only | 0.511 ± 0.065 | 0.554 ± 0.006 | 1.249 ± 0.019 | 0.107 ± 0.010 | 0.4s |
+| majority | 0.051 ± 0.012 | 0.181 ± 0.052 | 1.796 ± 0.079 | 0.069 ± 0.067 | 0.0s |
 
 ## 2. Review threshold (chosen on out-of-fold CV predictions, not on test)
 
@@ -44,9 +44,9 @@ Target: ≥ 95% accuracy on auto-accepted documents. Chosen threshold **0.60** �
 | quote/quote_tender | 126 | 0.929 | 7.9% | 2.4% | drawing |
 | bill_of_quantities/boq_english | 66 | 0.955 | 7.6% | 4.5% | other |
 | specification/spec_technische_omschrijving | 68 | 0.956 | 5.9% | 1.5% | drawing |
-| bill_of_quantities/boq_stabu | 64 | 0.969 | 1.6% | 1.6% | drawing |
+| bill_of_quantities/boq_stabu | 64 | 0.969 | 1.6% | 1.6% | other |
 | other/other_rfi | 66 | 0.970 | 6.1% | 0.0% | bill_of_quantities |
-| other/other_cover_email | 70 | 0.971 | 4.3% | 1.4% | drawing |
+| other/other_cover_email | 70 | 0.971 | 4.3% | 1.4% | contract |
 | other/other_minutes | 74 | 0.973 | 1.4% | 1.4% | drawing |
 | quote/quote_installer | 122 | 0.975 | 1.6% | 1.6% | other |
 | contract/contract_english | 42 | 0.976 | 7.1% | 0.0% | drawing |
@@ -142,4 +142,4 @@ Target: ≥ 95% accuracy on auto-accepted documents. Chosen threshold **0.60** �
 
 ## 5. Latency (model only, single document, 1 CPU core of this laptop/VM)
 
-p50 2.8 ms · p95 3.9 ms · p99 5.0 ms
+p50 3.3 ms · p95 4.8 ms · p99 5.7 ms

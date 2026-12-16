@@ -110,15 +110,16 @@ def expected_calibration_error(y_true, proba, classes, bins: int = 10) -> float:
 def summarize(y_true, proba, classes) -> dict:
     classes = list(classes)
     pred = np.asarray(classes)[proba.argmax(1)]
-    # align probabilities to LABELS for log loss
-    full = np.zeros((len(y_true), len(LABELS)))
+    # sklearn's log_loss expects probability columns in *sorted* label order
+    ordered = sorted(LABELS)
+    full = np.zeros((len(y_true), len(ordered)))
     for j, c in enumerate(classes):
-        full[:, LABELS.index(c)] = proba[:, j]
+        full[:, ordered.index(c)] = proba[:, j]
     full = np.clip(full, 1e-9, 1)
     full /= full.sum(1, keepdims=True)
     return {
         "accuracy": float(accuracy_score(y_true, pred)),
         "macro_f1": float(f1_score(y_true, pred, labels=LABELS, average="macro", zero_division=0)),
-        "log_loss": float(log_loss(y_true, full, labels=LABELS)),
+        "log_loss": float(log_loss(y_true, full, labels=ordered)),
         "ece": expected_calibration_error(y_true, proba, classes),
     }
