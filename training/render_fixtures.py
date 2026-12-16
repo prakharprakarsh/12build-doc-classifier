@@ -26,7 +26,7 @@ N_PER_CLASS = 12
 
 
 def _pdf_text(path: Path, text: str) -> None:
-    c = canvas.Canvas(str(path), pagesize=A4)
+    c = canvas.Canvas(str(path), pagesize=A4, invariant=1)
     w, h = A4
     y = h - 50
     for line in text.splitlines() or [""]:
@@ -41,7 +41,7 @@ def _pdf_text(path: Path, text: str) -> None:
 
 def _pdf_drawing(path: Path, text: str, rng: random.Random, with_text: bool = True) -> None:
     size = landscape(A3)
-    c = canvas.Canvas(str(path), pagesize=size)
+    c = canvas.Canvas(str(path), pagesize=size, invariant=1)
     w, h = size
     c.setLineWidth(1.2)
     for _ in range(rng.randint(12, 30)):  # "walls"
@@ -65,7 +65,7 @@ def _pdf_drawing(path: Path, text: str, rng: random.Random, with_text: bool = Tr
 
 def _pdf_scan(path: Path, rng: random.Random) -> None:
     """Image-only page: shapes but no text layer (what a scanner without OCR produces)."""
-    c = canvas.Canvas(str(path), pagesize=A4)
+    c = canvas.Canvas(str(path), pagesize=A4, invariant=1)
     w, h = A4
     for _ in range(40):
         c.setFillGray(rng.uniform(0.2, 0.8))
